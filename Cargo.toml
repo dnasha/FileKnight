@@ -1,0 +1,40 @@
+[workspace]
+resolver = "3"
+members = ["crates/fk-core", "crates/fk-hydra", "crates/fk-knight", "crates/fk-app", "crates/fk-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+fk-core = { path = "crates/fk-core" }
+fk-hydra = { path = "crates/fk-hydra" }
+fk-knight = { path = "crates/fk-knight" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+blake3 = { version = "1.8", features = ["mmap", "rayon"] }
+rayon = "1"
+globset = "0.4"
+notify = "9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_Registry", "Win32_UI_Shell", "Win32_System_Threading", "Win32_Security", "Win32_System_Diagnostics_ToolHelp", "Win32_UI_WindowsAndMessaging", "Win32_System_LibraryLoader", "Win32_Graphics_Gdi"] }
+eframe = "0.38"
+egui = "0.38"
+rfd = "0.18"
+clap = { version = "4", features = ["derive"] }
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2

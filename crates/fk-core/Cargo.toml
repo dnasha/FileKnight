@@ -1,0 +1,15 @@
+[package]
+name = "fk-core"
+description = "Shared foundations for FileKnight: paths, disks, locks, atomic IO, recycle bin."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

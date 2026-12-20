@@ -1,0 +1,18 @@
+[package]
+name = "fk-cli"
+description = "Command-line interface for FileKnight."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "fkcli"
+path = "src/main.rs"
+
+[dependencies]
+fk-core.workspace = true
+fk-hydra.workspace = true
+fk-knight.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+clap.workspace = true
